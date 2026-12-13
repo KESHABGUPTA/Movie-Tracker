@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePulse — Universal Search &amp; Quick-Add (Web)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d90663b36f8abb05===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-ground': '#0B0E14',
+        'elevated-card': '#151A24',
+        'light-primary': '#B80035',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E11D48',
+        'light-on-primary-container': '#FFFAF9',
+        'light-secondary': '#006B5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6DF5E1',
+        'light-on-secondary-container': '#006F64',
+        'light-tertiary': '#815100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A36700',
+        'light-on-tertiary-container': '#FFFAF9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#171C26',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E9EDFC',
+        'light-surface-container-high': '#E4E8F6',
+        'light-surface-container-highest': '#DEE2F0',
+        'light-on-surface': '#171C26',
+        'light-surface-variant': '#FFDADA',
+        'light-on-surface-variant': '#5C3F40',
+        'light-outline': '#906F70',
+        'light-outline-variant': '#E5BDBE',
+        'dark-primary': '#FFB3B6',
+        'dark-on-primary': '#68001A',
+        'dark-primary-container': '#E11D48',
+        'dark-on-primary-container': '#FFFAF9',
+        'dark-secondary': '#4FDBC8',
+        'dark-on-secondary': '#003731',
+        'dark-secondary-container': '#04B4A2',
+        'dark-on-secondary-container': '#003F38',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#A36700',
+        'dark-on-tertiary-container': '#FFFAF9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0E14',
+        'dark-on-background': '#DEE2F0',
+        'dark-surface': '#0B0E14',
+        'dark-surface-container-lowest': '#07090D',
+        'dark-surface-container-low': '#10141D',
+        'dark-surface-container': '#151A24',
+        'dark-surface-container-high': '#1E2432',
+        'dark-surface-container-highest': '#283042',
+        'dark-on-surface': '#DEE2F0',
+        'dark-surface-variant': '#283042',
+        'dark-on-surface-variant': '#A7ABB8',
+        'dark-outline': '#727783',
+        'dark-outline-variant': '#2B303B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex items-center justify-center p-gutter-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+    <div role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" class="w-full max-w-3xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col overflow-hidden">
+      <!-- Search Input Bar -->
+      <div class="flex items-center gap-gutter-md p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">search</span>
+        <input id="search-dialog-title" type="search" value="Dune" aria-label="Search movies, series, and anime" class="flex-1 bg-transparent border-none p-0 font-title text-title-md text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+        <button type="button" onclick="if (history.length &gt; 1) { history.back(); } else { window.location.href=&#39;../home-web/HomeWeb.html&#39;; }" aria-label="Close search" class="font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">ESC</button>
+      </div>
+
+      <!-- Type Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">All</span></button>
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"><span data-design-text-token="label-sm" class="font-label text-label-sm">Movies</span></button>
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"><span data-design-text-token="label-sm" class="font-label text-label-sm">Web Series</span></button>
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"><span data-design-text-token="label-sm" class="font-label text-label-sm">Anime</span></button>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">TMDB + AniList Live</span>
+      </div>
+
+      <!-- Results & 1-Tap Status Dropdown -->
+      <div class="p-gutter-md flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Top Matches &amp; Trending Launches</span>
+
+        <div class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../detail-web/ItemDetailWeb.html" class="flex items-center gap-gutter-md min-w-0 hover:opacity-90">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANSUKsNKF-ajTsyzebrwVf1Ck1zszu5f-XzTvbB_bEUy0J4FcIptqgIufiVWcwCJkrdDj5QfF1YVWsdz3AYCoLjAyFeBj-q6frQWqoQ7STKV-1GZMM_o4pWIwGPWgawbdE_GZgPdJ36_lMrkvO1ECbJGoegxejJDqJpYdVGSz6VtZnvPh6HN-FLAVp07i-lIo69enB6LxmKuHFQklaEXN73CqYRo6i74fvcFtukkNGqhROeGBgY1tDeBv7wrq8" alt="Dune: Messiah" class="w-12 h-16 object-cover rounded shrink-0" data-stitch-original-src="5d6be7c3bb568ade===../../images/poster_dune_messiah.jpg">
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dune: Messiah</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">2027 · Movie · Theatrical · Sequel</p>
+            </div>
+          </a>
+          <select aria-label="Quick add status for Dune Messiah" class="px-gutter-sm py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-none font-label text-label-sm">
+            <option selected>+ Plan to Watch</option>
+            <option>Watching</option>
+            <option>Completed</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../detail-web/ItemDetailWeb.html" class="flex items-center gap-gutter-md min-w-0 hover:opacity-90">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYGg8z0gd6CxhH-KT1DOLgfKYK-vK6b9MX2en3Th3tX_3TTHOMF72M5G1pI5ocsohCDhbGHHtxlkl25p8mayPexi_366rMjomyr-0aLJ64JxnCY0moIaHYqXH6H3YeiSW8t3tFu5S35uBxYa6y84kplKAdIwnBnIXNE583AU_UeW-omLmcY6f97s_DVAGJRoEtXiP7MAsS7GRz0U6PZMxo_-cqiKE06LVtvC7j5-_idDPC5XIr7nXWbVKh_Ys_9w" alt="Solo Leveling" class="w-12 h-16 object-cover rounded shrink-0" data-stitch-original-src="4b64c6830e865bfb===../../images/poster_solo_leveling.jpg">
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Solo Leveling: Arise</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">2025 · Anime · 8.7 ★ · Crunchyroll</p>
+            </div>
+          </a>
+          <select aria-label="Quick add status for Solo Leveling" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">
+            <option>+ Plan to Watch</option>
+            <option selected>Watching</option>
+            <option>Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Import Banner -->
+      <div class="p-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Quick Import from MAL, AniList, IMDb, or Letterboxd</span>
+        </div>
+        <button type="button" onclick="window.location.href=&#39;../states-web/SystemStatesWeb.html&#39;" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Importer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (history.length > 1) history.back();
+        else window.location.href = '../home-web/HomeWeb.html';
+      }
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences and account metadata synced across devices",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name or initials" },
+        "spoilerSafeMode": { "type": "boolean", "description": "Blur unwatched episode thumbnails and spoilers" },
+        "includeAdultAnime": { "type": "boolean", "description": "Whether AniList queries include adult titles" },
+        "watchlistOnlyCalendar": { "type": "boolean", "description": "Filter calendar to user watchlist and sequels" },
+        "darkThemeEnabled": { "type": "boolean", "description": "Use dark cinematic theme" },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether the 60-second onboarding setup is complete" },
+        "favoriteGenres": { "type": "array", "description": "User selected favorite genres" },
+        "preferredPlatforms": { "type": "array", "description": "User selected streaming platforms" },
+        "preferredRegion": { "type": "string", "description": "ISO 3166-1 alpha-2 streaming region code (e.g. US, IN)" },
+        "alertsEnabled": { "type": "boolean", "description": "Whether local sequel & OTT drop alerts are enabled" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "spoilerSafeMode", "includeAdultAnime", "watchlistOnlyCalendar", "darkThemeEnabled", "createdAt", "updatedAt"]
+    },
+    "LibraryItem": {
+      "title": "LibraryItem",
+      "description": "A tracked Movie, Web Series, or Anime in the user's cloud-synced library",
+      "type": "object",
+      "properties": {
+        "externalId": { "type": "string", "description": "External TMDB or AniList identifier" },
+        "source": { "type": "string", "enum": ["tmdb_movie", "tmdb_tv", "anilist", "seed"] },
+        "title": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["SERIES", "ANIME", "MOVIE"] },
+        "watchStatus": { "type": "string", "enum": ["WATCHING", "COMPLETED", "PLAN_TO_WATCH", "ON_HOLD", "DROPPED"] },
+        "posterUrl": { "type": "string" },
+        "backdropUrl": { "type": "string" },
+        "platform": { "type": "string" },
+        "currentSeason": { "type": "integer" },
+        "currentEpisode": { "type": "integer" },
+        "totalEpisodes": { "type": "integer" },
+        "totalSeasons": { "type": "integer" },
+        "episodeDurationMinutes": { "type": "integer" },
+        "rating": { "type": "integer" },
+        "communityRating": { "type": "number" },
+        "rewatchCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "yearsText": { "type": "string" },
+        "studioAndCast": { "type": "string" },
+        "subtitleInfo": { "type": "string" },
+        "synopsis": { "type": "string" },
+        "nextAirCountdown": { "type": "string" },
+        "franchiseKey": { "type": "string" },
+        "trailerYoutubeId": { "type": "string" },
+        "streamingProviders": { "type": "array" },
+        "trackSequels": { "type": "boolean" },
+        "customTags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["externalId", "source", "title", "mediaType", "watchStatus", "currentSeason", "currentEpisode", "totalEpisodes", "rating", "rewatchCount", "trackSequels", "createdAt", "updatedAt"]
+    },
+    "SequelRelation": {
+      "title": "SequelRelation",
+      "description": "Detected upcoming sequel, renewal, spin-off, or movie continuation for a tracked title",
+      "type": "object",
+      "properties": {
+        "parentMediaId": { "type": "string" },
+        "sequelMediaId": { "type": "string" },
+        "title": { "type": "string" },
+        "sequelTo": { "type": "string" },
+        "relationType": { "type": "string", "enum": ["sequel", "new_season", "spin_off", "movie", "side_story"] },
+        "statusBadge": { "type": "string" },
+        "source": { "type": "string" },
+        "oldDate": { "type": "string" },
+        "releaseWindow": { "type": "string" },
+        "posterUrl": { "type": "string" },
+        "category": { "type": "string", "enum": ["RELEASING_SOON", "CONFIRMED", "JUST_ANNOUNCED", "OTT_DROPS"] },
+        "addedToPlan": { "type": "boolean" },
+        "muted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["parentMediaId", "sequelMediaId", "title", "sequelTo", "relationType", "statusBadge", "source", "releaseWindow", "category", "addedToPlan", "muted", "createdAt", "updatedAt"]
+    },
+    "SequelDateHistory": {
+      "title": "SequelDateHistory",
+      "description": "Audit log of release-date shifts detected by Sequel Radar",
+      "type": "object",
+      "properties": {
+        "sequelId": { "type": "string" },
+        "sequelTitle": { "type": "string" },
+        "previousDate": { "type": "string" },
+        "newDate": { "type": "string" },
+        "source": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["sequelId", "sequelTitle", "previousDate", "newDate", "source", "createdAt"]
+    },
+    "EpisodeRecapCache": {
+      "title": "EpisodeRecapCache",
+      "description": "Cached spoiler-safe 3-bullet AI recap up to a specific (season, episode)",
+      "type": "object",
+      "properties": {
+        "mediaId": { "type": "string" },
+        "season": { "type": "integer" },
+        "episode": { "type": "integer" },
+        "bullets": { "type": "array" },
+        "spoilerGuardLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["mediaId", "season", "episode", "bullets", "spoilerGuardLabel", "createdAt"]
+    },
+    "CustomCollection": {
+      "title": "CustomCollection",
+      "description": "User-curated custom watchlist collection",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "mediaIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["name", "mediaIds", "createdAt", "updatedAt"]
+    },
+    "ArticleBookmark": {
+      "title": "ArticleBookmark",
+      "description": "Saved entertainment news article synced to the user's cloud profile",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "url": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "sourceName": { "type": "string" },
+        "category": { "type": "string", "enum": ["movie", "series", "anime"] },
+        "relatedBadge": { "type": "string" },
+        "relatedMediaId": { "type": "string" },
+        "publishedAtText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["title", "summary", "url", "sourceName", "category", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Smart in-app alert for sequel announcements, release changes, OTT drops, and tracked news",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["sequel_announced", "release_date", "new_episode", "tracked_news", "ott_drop"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "deepLinkMediaId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["type", "title", "body", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile preferences"
+    },
+    "/users/{userId}/library/{mediaId}": {
+      "schema": { "$ref": "#/entities/LibraryItem" },
+      "description": "User's tracked movies, web series, and anime"
+    },
+    "/users/{userId}/sequels/{sequelId}": {
+      "schema": { "$ref": "#/entities/SequelRelation" },
+      "description": "Detected sequels and continuations for user's library"
+    },
+    "/users/{userId}/sequelDateHistory/{changeId}": {
+      "schema": { "$ref": "#/entities/SequelDateHistory" },
+      "description": "Release-date shift history for tracked sequels"
+    },
+    "/users/{userId}/episodeRecaps/{recapKey}": {
+      "schema": { "$ref": "#/entities/EpisodeRecapCache" },
+      "description": "Cached spoiler-safe 3-bullet AI episode recaps"
+    },
+    "/users/{userId}/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/CustomCollection" },
+      "description": "User's custom collections and lists"
+    },
+    "/users/{userId}/bookmarks/{articleId}": {
+      "schema": { "$ref": "#/entities/ArticleBookmark" },
+      "description": "User's bookmarked news articles"
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User's smart sequel, OTT drop, and episode alerts"
+    }
+  }
+}

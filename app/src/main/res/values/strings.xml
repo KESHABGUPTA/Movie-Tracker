@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">CinePulse</string>
+    <string name="user_initials">AK</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_my_list">My List</string>
+    <string name="nav_radar">Radar</string>
+    <string name="nav_news">News</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="cd_search_fab">Universal search</string>
+    <string name="cd_spoiler_toggle">Toggle spoiler-safe mode</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_profile">Profile</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_toggle_view">Toggle grid or list</string>
+    <string name="cd_bookmark">Bookmark</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_close_reader">Close reader</string>
+    <string name="cd_watch_trailer">Watch trailer</string>
+    <string name="cd_mute_franchise">Mute franchise</string>
+    <string name="pick_tonight_title">Pick Tonight\'s Watch</string>
+    <string name="continue_watching_title">Continue Watching</string>
+    <string name="airing_today_title">Airing Today</string>
+    <string name="top_news_title">Top News for Your List</string>
+    <string name="synced_label">Synced</string>
+    <string name="review_sequels">Review Sequels</string>
+    <string name="sequel_radar_title">Sequel Radar</string>
+    <string name="news_launches_title">News &amp; Launches</string>
+    <string name="calendar_stats_title">Calendar &amp; Stats</string>
+    <string name="share_card">Share Card</string>
+    <string name="quick_import_title">Quick Import</string>
+    <string name="quick_import_subtitle">MAL, AniList, IMDb, Letterboxd</string>
+    <string name="import_action">Import</string>
+</resources>

@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePulse — Severance (Web)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d90663b36f8abb05===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-ground': '#0B0E14',
+        'elevated-card': '#151A24',
+        'light-primary': '#B80035',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E11D48',
+        'light-on-primary-container': '#FFFAF9',
+        'light-secondary': '#006B5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6DF5E1',
+        'light-on-secondary-container': '#006F64',
+        'light-tertiary': '#815100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A36700',
+        'light-on-tertiary-container': '#FFFAF9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#171C26',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E9EDFC',
+        'light-surface-container-high': '#E4E8F6',
+        'light-surface-container-highest': '#DEE2F0',
+        'light-on-surface': '#171C26',
+        'light-surface-variant': '#FFDADA',
+        'light-on-surface-variant': '#5C3F40',
+        'light-outline': '#906F70',
+        'light-outline-variant': '#E5BDBE',
+        'dark-primary': '#FFB3B6',
+        'dark-on-primary': '#68001A',
+        'dark-primary-container': '#E11D48',
+        'dark-on-primary-container': '#FFFAF9',
+        'dark-secondary': '#4FDBC8',
+        'dark-on-secondary': '#003731',
+        'dark-secondary-container': '#04B4A2',
+        'dark-on-secondary-container': '#003F38',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#A36700',
+        'dark-on-tertiary-container': '#FFFAF9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0E14',
+        'dark-on-background': '#DEE2F0',
+        'dark-surface': '#0B0E14',
+        'dark-surface-container-lowest': '#07090D',
+        'dark-surface-container-low': '#10141D',
+        'dark-surface-container': '#151A24',
+        'dark-surface-container-high': '#1E2432',
+        'dark-surface-container-highest': '#283042',
+        'dark-on-surface': '#DEE2F0',
+        'dark-surface-variant': '#283042',
+        'dark-on-surface-variant': '#A7ABB8',
+        'dark-outline': '#727783',
+        'dark-outline-variant': '#2B303B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface dark:bg-dark-surface">
+    <!-- Persistent Left Sidebar (Shell Parity with HomeWeb) -->
+    <aside id="web-sidebar" class="w-64 shrink-0 min-h-screen flex flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">movie_filter</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="sidebar-label font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">CinePulse</span>
+          </div>
+          <button type="button" onclick="toggleWebSidebar()" title="Collapse sidebar" aria-label="Collapse sidebar" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../home-web/HomeWeb.html" title="Home" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Home</span>
+          </a>
+          <a href="../library-web/MyListWeb.html" title="My List" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">video_library</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">My List</span>
+          </a>
+          <a href="../radar-web/SequelRadarWeb.html" title="Sequel Radar" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Sequel Radar</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="sidebar-label inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+            </span>
+          </a>
+          <a href="../news-web/NewsHubWeb.html" title="News &amp; Launches" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">News &amp; Launches</span>
+          </a>
+          <a href="../calendar-web/CalendarProfileWeb.html" title="Release Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Release Calendar</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="sidebar-label flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container">
+          <span class="flex items-center gap-gutter-xs text-light-secondary dark:text-dark-secondary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_done</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Android Synced</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Live</span>
+        </div>
+        <a href="../calendar-web/CalendarProfileWeb.html" title="Profile — Akira K." class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <div class="w-8 h-8 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest flex items-center justify-center shrink-0 text-light-on-surface dark:text-dark-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AK</span>
+          </div>
+          <div class="sidebar-label flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Akira K.</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">148 titles tracked</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Detail Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Detail Header -->
+      <header class="sticky top-0 z-20 flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="if (history.length &gt; 1) { history.back(); } else { window.location.href=&#39;../home-web/HomeWeb.html&#39;; }" aria-label="Back to library" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Back</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Severance</span>
+        </div>
+
+        <button id="spoiler-toggle-btn" type="button" onclick="toggleSpoilerMode()" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">visibility_off</span>
+          <span id="spoiler-toggle-label" data-design-text-token="label-lg" class="font-label text-label-lg">Spoiler-Safe: On</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-section max-w-7xl w-full mx-auto">
+        <!-- Cinematic Backdrop Hero + Overlapping Poster -->
+        <section aria-labelledby="item-title" class="rounded-lg overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="relative h-56 w-full overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSwGZaMjoPh0rtboeXpQ6wHM5e5VJG_zs14w7yzbV0PUk-dsN_lw9EGyygZlX0iilbU6jFAyHLGGCdxwgk6m6jJhW1OTLWBp4AT-CpBvZ9IE1MW6bj4LrrEHOyl8xH5GesAzi4_hxWUeq7nGr3E-npUI4ekXqPJOejkJRCF0dLfQ_v3VGlXAeLH1O1StxRQh_mJAB7bN-HAMRDqMkUTTJX3Q5lfphaDhGWaXodJTw5ARKiU6B-Gw" alt="Severance backdrop" class="w-full h-full object-cover" data-stitch-original-src="932395bca93dc4d5===../../images/news_thumb_1.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-background via-dark-background/70 to-transparent"></div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg -mt-20 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+            <div class="lg:col-span-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6Y4qdqawwpMeVeMEEgUvr3CiytxrtfbL_s_1MQcZUFnsJx5hsWUVIjJxYpX0NE_-TptHAJE7dyZ1YQBbaqTgHHJjldtGPnDcgVL1rQopzRixQBN-WRDjEr6rusEe58HRZd3LWfA2Uj4__SLaiD71r4QKkOQSt5v7W28Qv_2fhComwirnKKEmsqTNWE9KjID7dx8mBUxlVlKGM0NTlucvLusbE803Z7B9eRt5SHuqypfAfWFW1liw7t3B8" alt="Severance key poster" class="w-full max-w-xs mx-auto rounded-md object-cover aspect-[2/3] border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="8760a1ef4cb7370b===../../images/poster_severance.jpg">
+            </div>
+
+          <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Returning Series</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">Apple TV+</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">2022–Present · 2 Seasons · 8.7 ★</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="item-title" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface">Severance</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+                Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside work, it begins a journey to discover the truth about their jobs.
+              </p>
+            </div>
+
+            <!-- Key Actions Row -->
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button type="button" onclick="advanceDetailEp()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">+1 Episode</span>
+              </button>
+
+              <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Status:</span>
+                <select aria-label="Watch status" class="bg-transparent border-none p-0 pr-6 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+                  <option selected>Watching</option>
+                  <option>Completed</option>
+                  <option>Plan to Watch</option>
+                  <option>On Hold</option>
+                  <option>Dropped</option>
+                </select>
+              </label>
+
+              <button type="button" onclick="window.location.href=&#39;../rating-web/RatingLogWeb.html&#39;" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">star</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Rated 9 / 10</span>
+              </button>
+
+              <button id="radar-track-btn" type="button" onclick="toggleRadarTrack()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">radar</span>
+                <span id="radar-track-label" data-design-text-token="label-lg" class="font-label text-label-lg">Sequel Radar: On</span>
+              </button>
+            </div>
+
+            <!-- Progress Summary -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between">
+                <span id="detail-ep-progress" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">Progress: S02E08 / 10 (17 / 19 Total)</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-secondary dark:text-dark-secondary">Next Ep Airs in 2d 14h</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+                <div class="h-full w-4/5 rounded-full bg-light-secondary dark:bg-dark-secondary"></div>
+              </div>
+            </div>
+
+            <!-- Regional Where to Watch & OTT Drop Tracker -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Where to Watch:</span>
+                <select aria-label="Streaming region" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+                  <option selected>US</option>
+                  <option>IN</option>
+                  <option>JP</option>
+                  <option>Global</option>
+                </select>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">Apple TV+</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">Prime Video (Buy)</span>
+                <a href="#open-app" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Open App</span>
+                </a>
+              </div>
+              <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" checked class="rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border-light-outline dark:border-dark-outline text-light-tertiary dark:text-dark-tertiary focus:ring-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Notify when on OTT</span>
+              </label>
+            </div>
+          </div>
+        </div></section>
+
+        <!-- Compact Trailer Play Card + Studio/Cast Strip -->
+        <section aria-label="Trailer and credits" class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Play Season 2 Trailer</span>
+            </button>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Studio: Fifth Season · Red Hour</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cast: Adam Scott, Britt Lower, Zach Cherry, John Turturro</span>
+        </section>
+
+        <!-- "Previously On..." Spoiler-Safe AI Recap Card -->
+        <section aria-labelledby="recap-heading" class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">lock</span>
+              <h2 id="recap-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Previously On... (Zero Future Spoilers)</h2>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;recap-body&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Catch Me Up (Up to S02E08)</span>
+            </button>
+          </div>
+          <ul id="recap-body" class="flex flex-col gap-gutter-xs pl-gutter-md list-disc text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <li data-design-text-token="body-sm" class="font-body text-body-sm">Mark&#39;s innie and outie timelines begin bleeding together after his reintegration procedure.</li>
+            <li data-design-text-token="body-sm" class="font-body text-body-sm">Macrodata Refinement uncovers the true purpose of the Cold Harbor file inside Testing Floor.</li>
+            <li data-design-text-token="body-sm" class="font-body text-body-sm">Harmony Cobel retrieves her original severance notebooks from Salt&#39;s Neck.</li>
+          </ul>
+        </section>
+
+        <!-- Interactive Franchise & Watch-Order Timeline -->
+        <section aria-labelledby="timeline-heading" class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 id="timeline-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Franchise &amp; Watch-Order Timeline</h2>
+            <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Release Order</span>
+              </button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Chronological Order</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-secondary dark:border-dark-secondary flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">1 · Main Series</span>
+                <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">check_circle</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Season 1</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Completed · 9/9 Eps</span>
+            </div>
+
+            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2 · Canon Tie-In</span>
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">The Lexington Letter</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Special · Unwatched</span>
+            </div>
+
+            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-primary-container dark:border-dark-primary-container flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">3 · Main Series</span>
+                <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">play_circle</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Season 2</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Watching · 8/10 Eps</span>
+            </div>
+
+            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dashed border-light-tertiary dark:border-dark-tertiary flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">4 · Sequel</span>
+                <span class="material-symbols-outlined text-[16px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">radar</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Season 3</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Upcoming · Confirmed</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Episodes & Sequel Radar Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Season & Episode Checklist (8 cols) -->
+          <section aria-labelledby="episodes-heading" class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <h2 id="episodes-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Episodes</h2>
+                <button type="button" onclick="toggleSkipFiller()" id="skip-filler-btn" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Skip Filler</span>
+                </button>
+                <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Jump to Next Canon</span>
+                </button>
+              </div>
+
+              <!-- COMPONENT: tabs-horizontal -->
+              <div role="tablist" aria-label="Seasons" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <button role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Season 1 (9/9)</span>
+                </button>
+                <button role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Season 2 (8/10)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Watched Episode 8 -->
+              <div class="flex items-start justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-start gap-gutter-md">
+                  <input type="checkbox" checked aria-label="Mark S02E08 watched" class="mt-1 rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border-light-outline dark:border-dark-outline text-light-secondary dark:text-dark-secondary focus:ring-0">
+                  <div class="w-28 h-16 rounded overflow-hidden shrink-0 border border-light-outline-variant dark:border-dark-outline-variant">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6Y4qdqawwpMeVeMEEgUvr3CiytxrtfbL_s_1MQcZUFnsJx5hsWUVIjJxYpX0NE_-TptHAJE7dyZ1YQBbaqTgHHJjldtGPnDcgVL1rQopzRixQBN-WRDjEr6rusEe58HRZd3LWfA2Uj4__SLaiD71r4QKkOQSt5v7W28Qv_2fhComwirnKKEmsqTNWE9KjID7dx8mBUxlVlKGM0NTlucvLusbE803Z7B9eRt5SHuqypfAfWFW1liw7t3B8" alt="S02E08 Sweet Vitriol still" class="w-full h-full object-cover" data-stitch-original-src="8760a1ef4cb7370b===../../images/poster_severance.jpg">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm flex-wrap">
+                      <span data-design-text-token="label-sm" class="font-mono text-mono-sm tabular-nums text-light-secondary dark:text-dark-secondary">S02E08</span>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sweet Vitriol</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Manga Canon</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      Harmony Cobel returns to her coastal hometown to confront buried history inside Lumon&#39;s early operations.
+                    </p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">47m</span>
+              </div>
+
+              <!-- Unwatched Episode 9 (Spoiler-Safe Hidden by default) -->
+              <div class="flex items-start justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-start gap-gutter-md">
+                  <input type="checkbox" aria-label="Mark S02E09 watched" class="mt-1 rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-0">
+                  <button type="button" onclick="revealWebThumb(&#39;web-thumb-9&#39;, this)" aria-label="Reveal S02E09 episode still" class="relative w-28 h-16 rounded overflow-hidden shrink-0 border border-light-outline-variant dark:border-dark-outline-variant group">
+                    <img id="web-thumb-9" src="https://lh3.googleusercontent.com/aida/ALJJyrCSwGZaMjoPh0rtboeXpQ6wHM5e5VJG_zs14w7yzbV0PUk-dsN_lw9EGyygZlX0iilbU6jFAyHLGGCdxwgk6m6jJhW1OTLWBp4AT-CpBvZ9IE1MW6bj4LrrEHOyl8xH5GesAzi4_hxWUeq7nGr3E-npUI4ekXqPJOejkJRCF0dLfQ_v3VGlXAeLH1O1StxRQh_mJAB7bN-HAMRDqMkUTTJX3Q5lfphaDhGWaXodJTw5ARKiU6B-Gw" alt="S02E09 still (spoiler blurred)" class="w-full h-full object-cover blur-md" data-stitch-original-src="932395bca93dc4d5===../../images/news_thumb_1.jpg">
+                    <span class="thumb-eye absolute inset-0 flex items-center justify-center bg-dark-surface/60 text-dark-on-surface">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                    </span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm flex-wrap">
+                      <span data-design-text-token="label-sm" class="font-mono text-mono-sm tabular-nums text-light-tertiary dark:text-dark-tertiary">S02E09</span>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">The After Hours</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">Mixed</span>
+                    </div>
+                    <p class="spoiler-copy font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                      Spoiler-safe mode enabled: synopsis hidden until you log S02E08 or toggle reveal.
+                    </p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-mono-sm tabular-nums text-light-secondary dark:text-dark-secondary shrink-0">In 2d 14h</span>
+              </div>
+
+              <!-- Unwatched Episode 10 (Filler example for filter) -->
+              <div class="filler-ep flex items-start justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-start gap-gutter-md">
+                  <input type="checkbox" aria-label="Mark S02E10 watched" class="mt-1 rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-0">
+                  <button type="button" onclick="revealWebThumb(&#39;web-thumb-10&#39;, this)" aria-label="Reveal S02E10 episode still" class="relative w-28 h-16 rounded overflow-hidden shrink-0 border border-light-outline-variant dark:border-dark-outline-variant group">
+                    <img id="web-thumb-10" src="https://lh3.googleusercontent.com/aida/ALJJyrANSUKsNKF-ajTsyzebrwVf1Ck1zszu5f-XzTvbB_bEUy0J4FcIptqgIufiVWcwCJkrdDj5QfF1YVWsdz3AYCoLjAyFeBj-q6frQWqoQ7STKV-1GZMM_o4pWIwGPWgawbdE_GZgPdJ36_lMrkvO1ECbJGoegxejJDqJpYdVGSz6VtZnvPh6HN-FLAVp07i-lIo69enB6LxmKuHFQklaEXN73CqYRo6i74fvcFtukkNGqhROeGBgY1tDeBv7wrq8" alt="S02E10 still (spoiler blurred)" class="w-full h-full object-cover blur-md" data-stitch-original-src="5d6be7c3bb568ade===../../images/poster_dune_messiah.jpg">
+                    <span class="thumb-eye absolute inset-0 flex items-center justify-center bg-dark-surface/60 text-dark-on-surface">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                    </span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm flex-wrap">
+                      <span data-design-text-token="label-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">S02E10</span>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Cold Harbor</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">Filler</span>
+                    </div>
+                    <p class="spoiler-copy font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                      Season finale synopsis hidden by Spoiler-Safe mode.
+                    </p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">In 9d 14h</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sequel Radar & Related News (4 cols) -->
+          <aside aria-labelledby="radar-heading" class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <h2 id="radar-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Sequel &amp; Renewal Radar</h2>
+
+            <article class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">New Season</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TMDB Status</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Severance — Season 3</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Writers room active; renewal confirmed ahead of Season 2 finale.
+              </p>
+              <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">notifications_active</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Notify on Premiere Date</span>
+              </button>
+            </article>
+
+            <article class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Personal Notes</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Rewatch S01E09 before watching the Season 2 finale.
+              </p>
+            </article>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let ep = 8;
+    let spoilerSafe = true;
+    let radarOn = true;
+
+    function advanceDetailEp() {
+      ep = Math.min(ep + 1, 10);
+      const el = document.getElementById('detail-ep-progress');
+      if (el) el.textContent = `Progress: S02E${String(ep).padStart(2, '0')} / 10 (${9 + ep} / 19 Total)`;
+    }
+
+    function toggleSpoilerMode() {
+      spoilerSafe = !spoilerSafe;
+      const lbl = document.getElementById('spoiler-toggle-label');
+      if (lbl) lbl.textContent = spoilerSafe ? 'Spoiler-Safe: On' : 'Spoiler-Safe: Off';
+      document.querySelectorAll('.spoiler-copy').forEach((node) => {
+        node.textContent = spoilerSafe
+          ? 'Spoiler-safe mode enabled: synopsis hidden until you log previous episodes.'
+          : 'Tensions escalate inside the severed floor as the Cold Harbor deadline arrives.';
+      });
+    }
+
+    function toggleRadarTrack() {
+      radarOn = !radarOn;
+      const lbl = document.getElementById('radar-track-label');
+      if (lbl) lbl.textContent = radarOn ? 'Sequel Radar: On' : 'Sequel Radar: Muted';
+    }
+
+    function revealWebThumb(imgId, btn) {
+      const img = document.getElementById(imgId);
+      if (img) img.classList.remove('blur-md');
+      const eye = btn?.querySelector('.thumb-eye');
+      if (eye) eye.classList.add('hidden');
+    }
+
+    function toggleSkipFiller() {
+      document.querySelectorAll('.filler-ep').forEach((el) => {
+        el.classList.toggle('hidden');
+      });
+    }
+
+    function applyWebSidebarState(collapsed) {
+      const s = document.getElementById('web-sidebar');
+      if (!s) return;
+      s.classList.toggle('w-64', !collapsed);
+      s.classList.toggle('w-[72px]', collapsed);
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', collapsed));
+    }
+    function toggleWebSidebar() {
+      const s = document.getElementById('web-sidebar');
+      if (!s) return;
+      const collapsed = !s.classList.contains('w-[72px]');
+      applyWebSidebarState(collapsed);
+      try { localStorage.setItem('cinepulse_sidebar_collapsed', collapsed ? '1' : '0'); } catch (e) {}
+    }
+    (function () {
+      try {
+        if (localStorage.getItem('cinepulse_sidebar_collapsed') === '1') applyWebSidebarState(true);
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,346 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isStringList(val, maxSize) {
+      return val is list && val.size() <= maxSize && (val.size() == 0 || val[0] is string);
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.spoilerSafeMode is bool &&
+        data.includeAdultAnime is bool &&
+        data.watchlistOnlyCalendar is bool &&
+        data.darkThemeEnabled is bool &&
+        (!('onboardingCompleted' in data) || data.onboardingCompleted is bool) &&
+        (!('favoriteGenres' in data) || isStringList(data.favoriteGenres, 10)) &&
+        (!('preferredPlatforms' in data) || isStringList(data.preferredPlatforms, 10)) &&
+        isOptionalString(data, 'preferredRegion', 4) &&
+        (!('alertsEnabled' in data) || data.alertsEnabled is bool) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLibraryItem(data) {
+      return data.externalId is string && data.externalId.size() >= 1 && data.externalId.size() <= 64 &&
+        data.source is string && data.source in ['tmdb_movie', 'tmdb_tv', 'anilist', 'seed'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.mediaType is string && data.mediaType in ['SERIES', 'ANIME', 'MOVIE'] &&
+        data.watchStatus is string && data.watchStatus in ['WATCHING', 'COMPLETED', 'PLAN_TO_WATCH', 'ON_HOLD', 'DROPPED'] &&
+        isOptionalString(data, 'posterUrl', 600) &&
+        isOptionalString(data, 'backdropUrl', 600) &&
+        isOptionalString(data, 'platform', 100) &&
+        data.currentSeason is int && data.currentSeason >= 0 && data.currentSeason <= 200 &&
+        data.currentEpisode is int && data.currentEpisode >= 0 && data.currentEpisode <= 5000 &&
+        data.totalEpisodes is int && data.totalEpisodes >= 0 && data.totalEpisodes <= 5000 &&
+        (!('totalSeasons' in data) || (data.totalSeasons is int && data.totalSeasons >= 0 && data.totalSeasons <= 200)) &&
+        (!('episodeDurationMinutes' in data) || (data.episodeDurationMinutes is int && data.episodeDurationMinutes >= 0 && data.episodeDurationMinutes <= 600)) &&
+        data.rating is int && data.rating >= 0 && data.rating <= 10 &&
+        (!('communityRating' in data) || (data.communityRating is number && data.communityRating >= 0 && data.communityRating <= 10)) &&
+        data.rewatchCount is int && data.rewatchCount >= 0 && data.rewatchCount <= 500 &&
+        isOptionalString(data, 'notes', 2000) &&
+        isOptionalString(data, 'yearsText', 40) &&
+        isOptionalString(data, 'studioAndCast', 200) &&
+        isOptionalString(data, 'subtitleInfo', 160) &&
+        isOptionalString(data, 'synopsis', 2000) &&
+        isOptionalString(data, 'nextAirCountdown', 80) &&
+        isOptionalString(data, 'franchiseKey', 120) &&
+        isOptionalString(data, 'trailerYoutubeId', 32) &&
+        (!('streamingProviders' in data) || isStringList(data.streamingProviders, 10)) &&
+        data.trackSequels is bool &&
+        (!('customTags' in data) || isStringList(data.customTags, 10)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSequelRelation(data) {
+      return data.parentMediaId is string && data.parentMediaId.size() >= 1 && data.parentMediaId.size() <= 128 &&
+        data.sequelMediaId is string && data.sequelMediaId.size() >= 1 && data.sequelMediaId.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.sequelTo is string && data.sequelTo.size() >= 1 && data.sequelTo.size() <= 200 &&
+        data.relationType is string && data.relationType in ['sequel', 'new_season', 'spin_off', 'movie', 'side_story'] &&
+        data.statusBadge is string && data.statusBadge.size() >= 1 && data.statusBadge.size() <= 60 &&
+        data.source is string && data.source.size() >= 1 && data.source.size() <= 40 &&
+        isOptionalString(data, 'oldDate', 40) &&
+        data.releaseWindow is string && data.releaseWindow.size() <= 80 &&
+        isOptionalString(data, 'posterUrl', 600) &&
+        data.category is string && data.category in ['RELEASING_SOON', 'CONFIRMED', 'JUST_ANNOUNCED', 'OTT_DROPS'] &&
+        data.addedToPlan is bool &&
+        data.muted is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSequelDateHistory(data) {
+      return data.sequelId is string && data.sequelId.size() >= 1 && data.sequelId.size() <= 128 &&
+        data.sequelTitle is string && data.sequelTitle.size() >= 1 && data.sequelTitle.size() <= 200 &&
+        data.previousDate is string && data.previousDate.size() >= 1 && data.previousDate.size() <= 60 &&
+        data.newDate is string && data.newDate.size() >= 1 && data.newDate.size() <= 60 &&
+        data.source is string && data.source.size() >= 1 && data.source.size() <= 40 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidEpisodeRecap(data) {
+      return data.mediaId is string && data.mediaId.size() >= 1 && data.mediaId.size() <= 128 &&
+        data.season is int && data.season >= 0 && data.season <= 200 &&
+        data.episode is int && data.episode >= 0 && data.episode <= 5000 &&
+        isStringList(data.bullets, 5) && data.bullets.size() >= 1 &&
+        data.spoilerGuardLabel is string && data.spoilerGuardLabel.size() >= 1 && data.spoilerGuardLabel.size() <= 100 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidCustomCollection(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        isOptionalString(data, 'description', 300) &&
+        isStringList(data.mediaIds, 100) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidArticleBookmark(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 300 &&
+        data.summary is string && data.summary.size() <= 2000 &&
+        data.url is string && data.url.size() <= 800 &&
+        isOptionalString(data, 'imageUrl', 800) &&
+        data.sourceName is string && data.sourceName.size() >= 1 && data.sourceName.size() <= 80 &&
+        data.category is string && data.category in ['movie', 'series', 'anime'] &&
+        isOptionalString(data, 'relatedBadge', 160) &&
+        isOptionalString(data, 'relatedMediaId', 128) &&
+        isOptionalString(data, 'publishedAtText', 60) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidUserNotification(data) {
+      return data.type is string && data.type in ['sequel_announced', 'release_date', 'new_episode', 'tracked_news', 'ott_drop'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 500 &&
+        isOptionalString(data, 'deepLinkMediaId', 128) &&
+        data.read is bool &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    // --- COLLECTION RULES ---
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll(['userId', 'displayName', 'spoilerSafeMode', 'includeAdultAnime', 'watchlistOnlyCalendar', 'darkThemeEnabled', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly([
+          'userId', 'displayName', 'spoilerSafeMode', 'includeAdultAnime',
+          'watchlistOnlyCalendar', 'darkThemeEnabled', 'onboardingCompleted',
+          'favoriteGenres', 'preferredPlatforms', 'preferredRegion', 'alertsEnabled',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'spoilerSafeMode', 'includeAdultAnime',
+          'watchlistOnlyCalendar', 'darkThemeEnabled', 'onboardingCompleted',
+          'favoriteGenres', 'preferredPlatforms', 'preferredRegion', 'alertsEnabled',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // User's tracked Movies, Web Series, and Anime
+      match /library/{mediaId} {
+        allow get: if isOwner(userId) && isValidId(mediaId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(mediaId) &&
+          incoming().keys().hasAll(['externalId', 'source', 'title', 'mediaType', 'watchStatus', 'currentSeason', 'currentEpisode', 'totalEpisodes', 'rating', 'rewatchCount', 'trackSequels', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'externalId', 'source', 'title', 'mediaType', 'watchStatus',
+            'posterUrl', 'backdropUrl', 'platform',
+            'currentSeason', 'currentEpisode', 'totalEpisodes', 'totalSeasons', 'episodeDurationMinutes',
+            'rating', 'communityRating', 'rewatchCount', 'notes',
+            'yearsText', 'studioAndCast', 'subtitleInfo', 'synopsis',
+            'nextAirCountdown', 'franchiseKey', 'trailerYoutubeId', 'streamingProviders',
+            'trackSequels', 'customTags',
+            'createdAt', 'updatedAt'
+          ]) &&
+          isValidLibraryItem(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(mediaId) &&
+          isValidLibraryItem(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().externalId == existing().externalId &&
+          incoming().source == existing().source &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'mediaType', 'watchStatus', 'posterUrl', 'backdropUrl', 'platform',
+            'currentSeason', 'currentEpisode', 'totalEpisodes', 'totalSeasons', 'episodeDurationMinutes',
+            'rating', 'communityRating', 'rewatchCount', 'notes',
+            'yearsText', 'studioAndCast', 'subtitleInfo', 'synopsis',
+            'nextAirCountdown', 'franchiseKey', 'trailerYoutubeId', 'streamingProviders',
+            'trackSequels', 'customTags', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(mediaId);
+      }
+
+      // Detected Sequels & Continuations
+      match /sequels/{sequelId} {
+        allow get: if isOwner(userId) && isValidId(sequelId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(sequelId) &&
+          incoming().keys().hasAll(['parentMediaId', 'sequelMediaId', 'title', 'sequelTo', 'relationType', 'statusBadge', 'source', 'releaseWindow', 'category', 'addedToPlan', 'muted', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'parentMediaId', 'sequelMediaId', 'title', 'sequelTo', 'relationType',
+            'statusBadge', 'source', 'oldDate', 'releaseWindow', 'posterUrl',
+            'category', 'addedToPlan', 'muted', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidSequelRelation(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(sequelId) &&
+          isValidSequelRelation(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().parentMediaId == existing().parentMediaId &&
+          incoming().sequelMediaId == existing().sequelMediaId &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'sequelTo', 'relationType', 'statusBadge', 'source',
+            'oldDate', 'releaseWindow', 'posterUrl', 'category',
+            'addedToPlan', 'muted', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(sequelId);
+      }
+
+      // Sequel Release-Date Shift History
+      match /sequelDateHistory/{changeId} {
+        allow get: if isOwner(userId) && isValidId(changeId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(changeId) &&
+          incoming().keys().hasAll(['sequelId', 'sequelTitle', 'previousDate', 'newDate', 'source', 'createdAt']) &&
+          incoming().keys().hasOnly(['sequelId', 'sequelTitle', 'previousDate', 'newDate', 'source', 'createdAt']) &&
+          isValidSequelDateHistory(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(changeId);
+      }
+
+      // Spoiler-Safe Episode Recaps Cache
+      match /episodeRecaps/{recapKey} {
+        allow get: if isOwner(userId) && isValidId(recapKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(recapKey) &&
+          incoming().keys().hasAll(['mediaId', 'season', 'episode', 'bullets', 'spoilerGuardLabel', 'createdAt']) &&
+          incoming().keys().hasOnly(['mediaId', 'season', 'episode', 'bullets', 'spoilerGuardLabel', 'createdAt']) &&
+          isValidEpisodeRecap(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(recapKey);
+      }
+
+      // Custom Lists / Collections
+      match /collections/{collectionId} {
+        allow get: if isOwner(userId) && isValidId(collectionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(collectionId) &&
+          incoming().keys().hasAll(['name', 'mediaIds', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['name', 'description', 'mediaIds', 'createdAt', 'updatedAt']) &&
+          isValidCustomCollection(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(collectionId) &&
+          isValidCustomCollection(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'mediaIds', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(collectionId);
+      }
+
+      // Saved News Bookmarks
+      match /bookmarks/{articleId} {
+        allow get: if isOwner(userId) && isValidId(articleId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(articleId) &&
+          incoming().keys().hasAll(['title', 'summary', 'url', 'sourceName', 'category', 'createdAt']) &&
+          incoming().keys().hasOnly(['title', 'summary', 'url', 'imageUrl', 'sourceName', 'category', 'relatedBadge', 'relatedMediaId', 'publishedAtText', 'createdAt']) &&
+          isValidArticleBookmark(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(articleId);
+      }
+
+      // Smart Notifications (Sequels, Release Shifts, OTT Drops, News)
+      match /notifications/{notifId} {
+        allow get: if isOwner(userId) && isValidId(notifId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(notifId) &&
+          incoming().keys().hasAll(['type', 'title', 'body', 'read', 'createdAt']) &&
+          incoming().keys().hasOnly(['type', 'title', 'body', 'deepLinkMediaId', 'read', 'createdAt']) &&
+          isValidUserNotification(incoming());
+
+        allow update: if isOwner(userId) &&
+          isValidId(notifId) &&
+          isValidUserNotification(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+
+        allow delete: if isOwner(userId) && isValidId(notifId);
+      }
+    }
+  }
+}

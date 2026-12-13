@@ -1,0 +1,6 @@
+{
+  "name": "CinePulse",
+  "description": "Cinema, series, and anime watchlist tracker with sequel radar, release calendar, watch analytics, and launch news.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
